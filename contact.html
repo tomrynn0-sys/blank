@@ -1,0 +1,748 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact Tom Rynn - Let's Connect and Collaborate</title>
+    <meta name="description" content="Get in touch with Tom Rynn for collaboration opportunities, project discussions, or academic inquiries. Based in Newcastle upon Tyne, UK.">
+    
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    
+    <!-- Core Libraries -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/animejs/3.2.1/anime.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/typed.js/2.0.12/typed.min.js"></script>
+    <link rel="stylesheet" href="https://unpkg.com/splitting@1.0.6/dist/splitting.css">
+    <script src="https://unpkg.com/splitting@1.0.6/dist/splitting.min.js"></script>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        charcoal: '#2C2C2C',
+                        sage: '#7A8471',
+                        'soft-blue': '#6B7AA0',
+                        'warm-gray': '#8B8680',
+                        cream: '#F5F3F0',
+                        copper: '#B87333',
+                        'deep-teal': '#4A6741'
+                    },
+                    fontFamily: {
+                        'display': ['Playfair Display', 'serif'],
+                        'body': ['Inter', 'sans-serif'],
+                        'mono': ['JetBrains Mono', 'monospace']
+                    }
+                }
+            }
+        }
+    </script>
+    
+    <style>
+        body {
+            background: linear-gradient(135deg, #FAFAFA 0%, #F5F3F0 100%);
+            font-family: 'Inter', sans-serif;
+        }
+        
+        .text-gradient {
+            background: linear-gradient(135deg, #7A8471, #6B7AA0);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .nav-link {
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: linear-gradient(90deg, #7A8471, #6B7AA0);
+            transition: width 0.3s ease;
+        }
+        
+        .nav-link:hover::after {
+            width: 100%;
+        }
+        
+        .form-field {
+            position: relative;
+            margin-bottom: 1.5rem;
+        }
+        
+        .form-input {
+            width: 100%;
+            padding: 1rem;
+            border: 2px solid #8B8680;
+            border-radius: 0.5rem;
+            background: white;
+            font-family: 'Inter', sans-serif;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+        }
+        
+        .form-input:focus {
+            outline: none;
+            border-color: #7A8471;
+            box-shadow: 0 0 0 3px rgba(122, 132, 113, 0.1);
+        }
+        
+        .form-input.error {
+            border-color: #ef4444;
+            box-shadow: 0 0 0 3px rgba(239, 68, 68, 0.1);
+        }
+        
+        .form-input.success {
+            border-color: #4A6741;
+            box-shadow: 0 0 0 3px rgba(74, 103, 65, 0.1);
+        }
+        
+        .form-label {
+            position: absolute;
+            left: 1rem;
+            top: 1rem;
+            color: #8B8680;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+            pointer-events: none;
+            background: white;
+            padding: 0 0.25rem;
+        }
+        
+        .form-input:focus + .form-label,
+        .form-input:not(:placeholder-shown) + .form-label {
+            top: -0.5rem;
+            left: 0.75rem;
+            font-size: 0.875rem;
+            color: #7A8471;
+        }
+        
+        .form-input.error + .form-label {
+            color: #ef4444;
+        }
+        
+        .form-input.success + .form-label {
+            color: #4A6741;
+        }
+        
+        .error-message {
+            color: #ef4444;
+            font-size: 0.875rem;
+            margin-top: 0.5rem;
+            opacity: 0;
+            transform: translateY(-10px);
+            transition: all 0.3s ease;
+        }
+        
+        .error-message.show {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        .success-message {
+            color: #4A6741;
+            font-size: 0.875rem;
+            margin-top: 0.5rem;
+            opacity: 0;
+            transform: translateY(-10px);
+            transition: all 0.3s ease;
+        }
+        
+        .success-message.show {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        .contact-card {
+            background: white;
+            border-radius: 1rem;
+            padding: 2rem;
+            box-shadow: 0 10px 30px rgba(44, 44, 44, 0.1);
+            transition: all 0.3s ease;
+        }
+        
+        .contact-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 40px rgba(44, 44, 44, 0.15);
+        }
+        
+        .collaboration-interest {
+            background: rgba(122, 132, 113, 0.1);
+            border: 2px solid transparent;
+            border-radius: 0.5rem;
+            padding: 1rem;
+            margin-bottom: 1rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .collaboration-interest:hover {
+            background: rgba(122, 132, 113, 0.2);
+            border-color: #7A8471;
+        }
+        
+        .collaboration-interest.selected {
+            background: rgba(122, 132, 113, 0.3);
+            border-color: #7A8471;
+        }
+        
+        .availability-indicator {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        
+        .availability-dot {
+            width: 0.5rem;
+            height: 0.5rem;
+            background: #4A6741;
+            border-radius: 50%;
+            animation: pulse 2s infinite;
+        }
+        
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.5; }
+        }
+    </style>
+</head>
+<body class="text-charcoal">
+    <!-- Navigation -->
+    <nav class="fixed top-0 left-0 right-0 z-50 bg-white/90 backdrop-blur-md border-b border-warm-gray/20">
+        <div class="max-w-6xl mx-auto px-6 py-4">
+            <div class="flex items-center justify-between">
+                <div class="font-display font-semibold text-xl text-charcoal">
+                    <a href="index.html">Tom Rynn</a>
+                </div>
+                <div class="hidden md:flex space-x-8">
+                    <a href="index.html" class="nav-link font-body font-medium text-charcoal hover:text-sage transition-colors">Home</a>
+                    <a href="about.html" class="nav-link font-body font-medium text-charcoal hover:text-sage transition-colors">About</a>
+                    <a href="projects.html" class="nav-link font-body font-medium text-charcoal hover:text-sage transition-colors">Projects</a>
+                    <a href="contact.html" class="nav-link font-body font-medium text-sage">Contact</a>
+                </div>
+                <button id="mobile-menu-btn" class="md:hidden p-2">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+                    </svg>
+                </button>
+            </div>
+        </div>
+        
+        <!-- Mobile Menu -->
+        <div id="mobile-menu" class="hidden md:hidden bg-white border-t border-warm-gray/20">
+            <div class="px-6 py-4 space-y-4">
+                <a href="index.html" class="block font-body font-medium text-charcoal hover:text-sage transition-colors">Home</a>
+                <a href="about.html" class="block font-body font-medium text-charcoal hover:text-sage transition-colors">About</a>
+                <a href="projects.html" class="block font-body font-medium text-charcoal hover:text-sage transition-colors">Projects</a>
+                <a href="contact.html" class="block font-body font-medium text-sage">Contact</a>
+            </div>
+        </div>
+    </nav>
+    
+    <!-- Hero Section -->
+    <section class="pt-32 pb-20 bg-white">
+        <div class="max-w-6xl mx-auto px-6">
+            <div class="text-center mb-16">
+                <h1 class="font-display text-5xl md:text-6xl font-bold text-charcoal mb-6">
+                    Let's <span class="text-gradient">Connect</span>
+                </h1>
+                <p class="text-xl text-warm-gray max-w-3xl mx-auto mb-8">
+                    Interested in collaborating on projects that combine technology, science, and creativity? I'd love to hear from you and explore potential opportunities.
+                </p>
+                <div class="availability-indicator justify-center">
+                    <div class="availability-dot"></div>
+                    <span class="text-sage font-semibold">Available for new projects</span>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Contact Form & Info -->
+    <section class="py-20 bg-cream">
+        <div class="max-w-6xl mx-auto px-6">
+            <div class="grid lg:grid-cols-2 gap-12">
+                <!-- Contact Form -->
+                <div class="contact-card">
+                    <h2 class="font-display text-3xl font-bold text-charcoal mb-6">Send a Message</h2>
+                    <p class="text-warm-gray mb-8">
+                        Fill out the form below and I'll get back to you within 24 hours. I'm always excited to discuss new opportunities and collaborations.
+                    </p>
+                    
+                    <form id="contact-form" class="space-y-6">
+                        <div class="grid md:grid-cols-2 gap-6">
+                            <div class="form-field">
+                                <input type="text" id="firstName" class="form-input" placeholder=" " required>
+                                <label for="firstName" class="form-label">First Name</label>
+                                <div class="error-message" id="firstName-error"></div>
+                                <div class="success-message" id="firstName-success"></div>
+                            </div>
+                            <div class="form-field">
+                                <input type="text" id="lastName" class="form-input" placeholder=" " required>
+                                <label for="lastName" class="form-label">Last Name</label>
+                                <div class="error-message" id="lastName-error"></div>
+                                <div class="success-message" id="lastName-success"></div>
+                            </div>
+                        </div>
+                        
+                        <div class="form-field">
+                            <input type="email" id="email" class="form-input" placeholder=" " required>
+                            <label for="email" class="form-label">Email Address</label>
+                            <div class="error-message" id="email-error"></div>
+                            <div class="success-message" id="email-success"></div>
+                        </div>
+                        
+                        <div class="form-field">
+                            <input type="text" id="organization" class="form-input" placeholder=" ">
+                            <label for="organization" class="form-label">Organization (Optional)</label>
+                            <div class="success-message" id="organization-success"></div>
+                        </div>
+                        
+                        <div class="form-field">
+                            <select id="interest" class="form-input" required>
+                                <option value="">Select your interest area</option>
+                                <option value="technology">Technology & Engineering</option>
+                                <option value="science">Science & Research</option>
+                                <option value="media">Media & Creative</option>
+                                <option value="collaboration">General Collaboration</option>
+                                <option value="academic">Academic Inquiry</option>
+                                <option value="other">Other</option>
+                            </select>
+                            <label for="interest" class="form-label">Interest Area</label>
+                            <div class="error-message" id="interest-error"></div>
+                        </div>
+                        
+                        <div class="form-field">
+                            <select id="projectType" class="form-input" required>
+                                <option value="">Select project type</option>
+                                <option value="research">Research Project</option>
+                                <option value="development">Development Project</option>
+                                <option value="creative">Creative Collaboration</option>
+                                <option value="academic">Academic Work</option>
+                                <option value="consultation">Consultation</option>
+                                <option value="other">Other</option>
+                            </select>
+                            <label for="projectType" class="form-label">Project Type</label>
+                            <div class="error-message" id="projectType-error"></div>
+                        </div>
+                        
+                        <div class="form-field">
+                            <textarea id="message" rows="5" class="form-input" placeholder=" " required></textarea>
+                            <label for="message" class="form-label">Message</label>
+                            <div class="error-message" id="message-error"></div>
+                            <div class="success-message" id="message-success"></div>
+                            <div class="text-sm text-warm-gray mt-2">
+                                <span id="message-count">0</span>/500 characters
+                            </div>
+                        </div>
+                        
+                        <div class="form-field">
+                            <div class="flex items-center">
+                                <input type="checkbox" id="privacy" class="mr-3" required>
+                                <label for="privacy" class="text-sm text-warm-gray">
+                                    I agree to the privacy policy and terms of service
+                                </label>
+                            </div>
+                            <div class="error-message" id="privacy-error"></div>
+                        </div>
+                        
+                        <button type="submit" id="submit-btn" class="w-full bg-sage hover:bg-deep-teal text-white px-8 py-4 rounded-lg font-semibold transition-all duration-300 transform hover:scale-105 disabled:opacity-50 disabled:cursor-not-allowed">
+                            Send Message
+                        </button>
+                    </form>
+                </div>
+                
+                <!-- Contact Information -->
+                <div class="space-y-8">
+                    <!-- Basic Info -->
+                    <div class="contact-card">
+                        <h3 class="font-display text-2xl font-semibold text-charcoal mb-4">Contact Information</h3>
+                        <div class="space-y-4">
+                            <div class="flex items-center">
+                                <div class="w-12 h-12 bg-sage rounded-full flex items-center justify-center mr-4">
+                                    <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"></path>
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"></path>
+                                    </svg>
+                                </div>
+                                <div>
+                                    <h4 class="font-semibold text-charcoal">Location</h4>
+                                    <p class="text-warm-gray">Newcastle upon Tyne, UK</p>
+                                </div>
+                            </div>
+                            
+                            <div class="flex items-center">
+                                <div class="w-12 h-12 bg-soft-blue rounded-full flex items-center justify-center mr-4">
+                                    <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 4.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path>
+                                    </svg>
+                                </div>
+                                <div>
+                                    <h4 class="font-semibold text-charcoal">Email</h4>
+                                    <p class="text-warm-gray">contact@tomrynn.co.uk</p>
+                                </div>
+                            </div>
+                            
+                            <div class="flex items-center">
+                                <div class="w-12 h-12 bg-deep-teal rounded-full flex items-center justify-center mr-4">
+                                    <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                                    </svg>
+                                </div>
+                                <div>
+                                    <h4 class="font-semibold text-charcoal">Response Time</h4>
+                                    <p class="text-warm-gray">Within 24 hours</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Collaboration Interests -->
+                    <div class="contact-card">
+                        <h3 class="font-display text-2xl font-semibold text-charcoal mb-4">Collaboration Interests</h3>
+                        <p class="text-warm-gray mb-6">
+                            I'm currently open to collaboration in the following areas. Click on any interest to learn more about potential project opportunities.
+                        </p>
+                        
+                        <div class="space-y-3">
+                            <div class="collaboration-interest" data-interest="technology">
+                                <div class="flex items-center justify-between">
+                                    <h4 class="font-semibold text-charcoal">Technology & Engineering</h4>
+                                    <svg class="w-5 h-5 text-sage" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path>
+                                    </svg>
+                                </div>
+                                <p class="text-sm text-warm-gray mt-2">Electronics, programming, IT solutions, system optimization</p>
+                            </div>
+                            
+                            <div class="collaboration-interest" data-interest="science">
+                                <div class="flex items-center justify-between">
+                                    <h4 class="font-semibold text-charcoal">Science & Research</h4>
+                                    <svg class="w-5 h-5 text-sage" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path>
+                                    </svg>
+                                </div>
+                                <p class="text-sm text-warm-gray mt-2">Biology, chemistry, practical lab work, research methodology</p>
+                            </div>
+                            
+                            <div class="collaboration-interest" data-interest="media">
+                                <div class="flex items-center justify-between">
+                                    <h4 class="font-semibold text-charcoal">Media & Creative</h4>
+                                    <svg class="w-5 h-5 text-sage" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path>
+                                    </svg>
+                                </div>
+                                <p class="text-sm text-warm-gray mt-2">Content creation, digital media, visual communication</p>
+                            </div>
+                            
+                            <div class="collaboration-interest" data-interest="education">
+                                <div class="flex items-center justify-between">
+                                    <h4 class="font-semibold text-charcoal">Educational Projects</h4>
+                                    <svg class="w-5 h-5 text-sage" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path>
+                                    </svg>
+                                </div>
+                                <p class="text-sm text-warm-gray mt-2">Academic collaboration, knowledge sharing, mentorship</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Current Status -->
+                    <div class="contact-card">
+                        <h3 class="font-display text-2xl font-semibold text-charcoal mb-4">Current Status</h3>
+                        <div class="space-y-4">
+                            <div class="availability-indicator">
+                                <div class="availability-dot"></div>
+                                <span class="text-sage font-semibold">Available for new projects</span>
+                            </div>
+                            <p class="text-warm-gray">
+                                Currently accepting collaboration opportunities and project inquiries. 
+                                Preferred project duration: 2-6 months. Open to both remote and local collaborations.
+                            </p>
+                            <div class="bg-sage/10 rounded-lg p-4">
+                                <h4 class="font-semibold text-charcoal mb-2">Preferred Collaboration Types:</h4>
+                                <ul class="text-sm text-warm-gray space-y-1">
+                                    <li>• Research and development projects</li>
+                                    <li>• Technology innovation initiatives</li>
+                                    <li>• Academic partnerships</li>
+                                    <li>• Creative media collaborations</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Footer -->
+    <footer class="bg-white py-8 border-t border-warm-gray/20">
+        <div class="max-w-6xl mx-auto px-6 text-center">
+            <p class="text-warm-gray font-body">
+                © 2024 Tom Rynn. Crafted with analytical precision and creative flair.
+            </p>
+        </div>
+    </footer>
+    
+    <script src="main.js"></script>
+    <script>
+        // Contact page specific functionality
+        document.addEventListener('DOMContentLoaded', function() {
+            initializeContactPage();
+        });
+        
+        function initializeContactPage() {
+            initializeFormValidation();
+            initializeCollaborationInterests();
+            initializeFormSubmission();
+        }
+        
+        // Form validation system
+        function initializeFormValidation() {
+            const form = document.getElementById('contact-form');
+            const inputs = form.querySelectorAll('.form-input');
+            
+            inputs.forEach(input => {
+                input.addEventListener('blur', function() {
+                    validateField(this);
+                });
+                
+                input.addEventListener('input', function() {
+                    if (this.classList.contains('error')) {
+                        validateField(this);
+                    }
+                    
+                    // Update character count for message
+                    if (this.id === 'message') {
+                        updateCharacterCount(this);
+                    }
+                });
+            });
+        }
+        
+        function validateField(field) {
+            const fieldId = field.id;
+            const value = field.value.trim();
+            let isValid = true;
+            let errorMessage = '';
+            
+            // Clear previous states
+            field.classList.remove('error', 'success');
+            hideMessage(fieldId + '-error');
+            hideMessage(fieldId + '-success');
+            
+            // Validation rules
+            switch (fieldId) {
+                case 'firstName':
+                case 'lastName':
+                    if (!value) {
+                        isValid = false;
+                        errorMessage = 'This field is required';
+                    } else if (value.length < 2) {
+                        isValid = false;
+                        errorMessage = 'Must be at least 2 characters';
+                    }
+                    break;
+                    
+                case 'email':
+                    if (!value) {
+                        isValid = false;
+                        errorMessage = 'Email is required';
+                    } else if (!window.TomRynnWebsite.validateEmail(value)) {
+                        isValid = false;
+                        errorMessage = 'Please enter a valid email address';
+                    }
+                    break;
+                    
+                case 'interest':
+                case 'projectType':
+                    if (!value) {
+                        isValid = false;
+                        errorMessage = 'Please make a selection';
+                    }
+                    break;
+                    
+                case 'message':
+                    if (!value) {
+                        isValid = false;
+                        errorMessage = 'Message is required';
+                    } else if (value.length < 20) {
+                        isValid = false;
+                        errorMessage = 'Message must be at least 20 characters';
+                    } else if (value.length > 500) {
+                        isValid = false;
+                        errorMessage = 'Message must be less than 500 characters';
+                    }
+                    break;
+            }
+            
+            // Apply validation results
+            if (isValid) {
+                field.classList.add('success');
+                if (fieldId !== 'interest' && fieldId !== 'projectType') {
+                    showMessage(fieldId + '-success', getSuccessMessage(fieldId));
+                }
+            } else {
+                field.classList.add('error');
+                showMessage(fieldId + '-error', errorMessage);
+            }
+            
+            return isValid;
+        }
+        
+        function getSuccessMessage(fieldId) {
+            const messages = {
+                firstName: 'Looks good!',
+                lastName: 'Looks good!',
+                email: 'Valid email address',
+                organization: 'Organization noted',
+                message: 'Message looks good!'
+            };
+            return messages[fieldId] || 'Looks good!';
+        }
+        
+        function showMessage(elementId, message) {
+            const element = document.getElementById(elementId);
+            if (element) {
+                element.textContent = message;
+                element.classList.add('show');
+            }
+        }
+        
+        function hideMessage(elementId) {
+            const element = document.getElementById(elementId);
+            if (element) {
+                element.classList.remove('show');
+            }
+        }
+        
+        function updateCharacterCount(textarea) {
+            const count = textarea.value.length;
+            const counter = document.getElementById('message-count');
+            counter.textContent = count;
+            
+            if (count > 450) {
+                counter.style.color = '#ef4444';
+            } else if (count > 400) {
+                counter.style.color = '#f59e0b';
+            } else {
+                counter.style.color = '#8B8680';
+            }
+        }
+        
+        // Collaboration interests interaction
+        function initializeCollaborationInterests() {
+            const interests = document.querySelectorAll('.collaboration-interest');
+            
+            interests.forEach(interest => {
+                interest.addEventListener('click', function() {
+                    const interestType = this.dataset.interest;
+                    showInterestDetails(interestType);
+                });
+            });
+        }
+        
+        function showInterestDetails(interestType) {
+            const details = {
+                technology: {
+                    title: "Technology & Engineering Collaboration",
+                    content: "I'm particularly interested in projects involving electronics, programming, and engineering solutions. Current focus areas include IoT devices, automation systems, and sustainable technology."
+                },
+                science: {
+                    title: "Science & Research Partnership",
+                    content: "Open to collaboration on biological and chemical research projects. Experienced in laboratory techniques, data analysis, and experimental design. Interested in both academic and applied research."
+                },
+                media: {
+                    title: "Media & Creative Projects",
+                    content: "Looking for opportunities to collaborate on digital media projects, content creation, and visual communication. Experienced in multimedia production and creative problem-solving."
+                },
+                education: {
+                    title: "Educational Collaboration",
+                    content: "Interested in educational technology projects, curriculum development, and knowledge sharing initiatives. Passionate about making complex topics accessible and engaging."
+                }
+            };
+            
+            const detail = details[interestType];
+            if (detail) {
+                window.TomRynnWebsite.showNotification(`${detail.title}: ${detail.content}`, 'success');
+            }
+        }
+        
+        // Form submission
+        function initializeFormSubmission() {
+            const form = document.getElementById('contact-form');
+            const submitBtn = document.getElementById('submit-btn');
+            
+            form.addEventListener('submit', function(e) {
+                e.preventDefault();
+                
+                // Validate all fields
+                const inputs = form.querySelectorAll('.form-input[required], #privacy');
+                let isFormValid = true;
+                
+                inputs.forEach(input => {
+                    if (input.type === 'checkbox') {
+                        if (!input.checked) {
+                            isFormValid = false;
+                            showMessage('privacy-error', 'Please accept the privacy policy');
+                        } else {
+                            hideMessage('privacy-error');
+                        }
+                    } else {
+                        if (!validateField(input)) {
+                            isFormValid = false;
+                        }
+                    }
+                });
+                
+                if (isFormValid) {
+                    submitForm();
+                } else {
+                    window.TomRynnWebsite.showNotification('Please correct the errors above', 'error');
+                }
+            });
+        }
+        
+        function submitForm() {
+            const submitBtn = document.getElementById('submit-btn');
+            const form = document.getElementById('contact-form');
+            
+            // Show loading state
+            window.TomRynnWebsite.setButtonLoading(submitBtn, true);
+            
+            // Simulate form submission
+            setTimeout(() => {
+                // Reset button
+                window.TomRynnWebsite.setButtonLoading(submitBtn, false);
+                
+                // Show success message
+                window.TomRynnWebsite.showNotification('Message sent successfully! I\'ll get back to you within 24 hours.', 'success');
+                
+                // Reset form
+                form.reset();
+                
+                // Clear all validation states
+                const inputs = form.querySelectorAll('.form-input');
+                inputs.forEach(input => {
+                    input.classList.remove('success', 'error');
+                    hideMessage(input.id + '-error');
+                    hideMessage(input.id + '-success');
+                });
+                
+                // Reset character count
+                document.getElementById('message-count').textContent = '0';
+                
+            }, 2000);
+        }
+    </script>
+</body>
+</html>

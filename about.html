@@ -1,0 +1,694 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About Tom Rynn - Personal Background & Interests</title>
+    <meta name="description" content="Learn more about Tom Rynn's background, education, and interests. A-level student in Newcastle upon Tyne exploring technology, science, and creativity.">
+    
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    
+    <!-- Core Libraries -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/animejs/3.2.1/anime.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/typed.js/2.0.12/typed.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/echarts/5.4.3/echarts.min.js"></script>
+    <link rel="stylesheet" href="https://unpkg.com/splitting@1.0.6/dist/splitting.css">
+    <script src="https://unpkg.com/splitting@1.0.6/dist/splitting.min.js"></script>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        charcoal: '#2C2C2C',
+                        sage: '#7A8471',
+                        'soft-blue': '#6B7AA0',
+                        'warm-gray': '#8B8680',
+                        cream: '#F5F3F0',
+                        copper: '#B87333',
+                        'deep-teal': '#4A6741'
+                    },
+                    fontFamily: {
+                        'display': ['Playfair Display', 'serif'],
+                        'body': ['Inter', 'sans-serif'],
+                        'mono': ['JetBrains Mono', 'monospace']
+                    }
+                }
+            }
+        }
+    </script>
+    
+    <style>
+        body {
+            background: linear-gradient(135deg, #FAFAFA 0%, #F5F3F0 100%);
+            font-family: 'Inter', sans-serif;
+        }
+        
+        .text-gradient {
+            background: linear-gradient(135deg, #7A8471, #6B7AA0);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .card-hover {
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        
+        .card-hover:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 40px rgba(44, 44, 44, 0.1);
+        }
+        
+        .nav-link {
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: linear-gradient(90deg, #7A8471, #6B7AA0);
+            transition: width 0.3s ease;
+        }
+        
+        .nav-link:hover::after {
+            width: 100%;
+        }
+        
+        .timeline-item {
+            opacity: 0;
+            transform: translateX(-50px);
+            transition: all 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        
+        .timeline-item.animate {
+            opacity: 1;
+            transform: translateX(0);
+        }
+        
+        .quiz-container {
+            background: linear-gradient(135deg, rgba(122, 132, 113, 0.1), rgba(107, 122, 160, 0.1));
+        }
+        
+        .quiz-option {
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+        
+        .quiz-option:hover {
+            background: rgba(122, 132, 113, 0.1);
+            transform: translateX(8px);
+        }
+        
+        .quiz-option.selected {
+            background: rgba(122, 132, 113, 0.2);
+            border-color: #7A8471;
+        }
+        
+        .progress-bar {
+            transition: width 0.5s ease;
+        }
+    </style>
+</head>
+<body class="text-charcoal">
+    <!-- Navigation -->
+    <nav class="fixed top-0 left-0 right-0 z-50 bg-white/90 backdrop-blur-md border-b border-warm-gray/20">
+        <div class="max-w-6xl mx-auto px-6 py-4">
+            <div class="flex items-center justify-between">
+                <div class="font-display font-semibold text-xl text-charcoal">
+                    <a href="index.html">Tom Rynn</a>
+                </div>
+                <div class="hidden md:flex space-x-8">
+                    <a href="index.html" class="nav-link font-body font-medium text-charcoal hover:text-sage transition-colors">Home</a>
+                    <a href="about.html" class="nav-link font-body font-medium text-sage">About</a>
+                    <a href="projects.html" class="nav-link font-body font-medium text-charcoal hover:text-sage transition-colors">Projects</a>
+                    <a href="contact.html" class="nav-link font-body font-medium text-charcoal hover:text-sage transition-colors">Contact</a>
+                </div>
+                <button id="mobile-menu-btn" class="md:hidden p-2">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+                    </svg>
+                </button>
+            </div>
+        </div>
+        
+        <!-- Mobile Menu -->
+        <div id="mobile-menu" class="hidden md:hidden bg-white border-t border-warm-gray/20">
+            <div class="px-6 py-4 space-y-4">
+                <a href="index.html" class="block font-body font-medium text-charcoal hover:text-sage transition-colors">Home</a>
+                <a href="about.html" class="block font-body font-medium text-sage">About</a>
+                <a href="projects.html" class="block font-body font-medium text-charcoal hover:text-sage transition-colors">Projects</a>
+                <a href="contact.html" class="block font-body font-medium text-charcoal hover:text-sage transition-colors">Contact</a>
+            </div>
+        </div>
+    </nav>
+    
+    <!-- Hero Section -->
+    <section class="pt-32 pb-20 bg-white">
+        <div class="max-w-6xl mx-auto px-6">
+            <div class="grid lg:grid-cols-2 gap-12 items-center">
+                <div>
+                    <h1 class="font-display text-5xl md:text-6xl font-bold text-charcoal mb-6">
+                        About <span class="text-gradient">Tom Rynn</span>
+                    </h1>
+                    <p class="text-xl text-warm-gray mb-8 leading-relaxed">
+                        A curious and analytical A-level student based in Newcastle upon Tyne, passionate about exploring the intersections between technology, science, and creative problem-solving.
+                    </p>
+                    <div class="flex flex-wrap gap-4">
+                        <span class="bg-sage/20 text-sage px-4 py-2 rounded-full font-mono text-sm">Analytical Thinker</span>
+                        <span class="bg-soft-blue/20 text-soft-blue px-4 py-2 rounded-full font-mono text-sm">Problem Solver</span>
+                        <span class="bg-copper/20 text-copper px-4 py-2 rounded-full font-mono text-sm">Creative Mind</span>
+                    </div>
+                </div>
+                <div class="flex justify-center">
+                    <div class="relative">
+                        <img src="resources/profile-photo.jpg" alt="Tom Rynn" class="w-80 h-80 object-cover rounded-2xl shadow-2xl">
+                        <div class="absolute -bottom-4 -right-4 bg-sage text-white p-4 rounded-xl font-mono text-sm">
+                            Newcastle upon Tyne, UK
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Education Timeline -->
+    <section class="py-20 bg-cream">
+        <div class="max-w-6xl mx-auto px-6">
+            <div class="text-center mb-16">
+                <h2 class="font-display text-4xl md:text-5xl font-bold text-charcoal mb-6">Education Journey</h2>
+                <p class="text-xl text-warm-gray max-w-2xl mx-auto">
+                    A progressive educational path focused on science, technology, and creative media studies.
+                </p>
+            </div>
+            
+            <div class="relative">
+                <!-- Timeline Line -->
+                <div class="absolute left-8 top-0 bottom-0 w-0.5 bg-sage"></div>
+                
+                <div class="space-y-12">
+                    <!-- Current Studies -->
+                    <div class="timeline-item flex items-start">
+                        <div class="flex-shrink-0 w-16 h-16 bg-sage rounded-full flex items-center justify-center text-white font-bold text-xl relative z-10">
+                            NOW
+                        </div>
+                        <div class="ml-8 bg-white rounded-xl p-8 shadow-lg flex-1">
+                            <h3 class="font-display text-2xl font-semibold text-charcoal mb-3">A-Level Studies</h3>
+                            <p class="text-warm-gray mb-4">Current advanced level studies focusing on specialized subjects</p>
+                            <div class="grid md:grid-cols-3 gap-4">
+                                <div class="bg-sage/10 p-4 rounded-lg">
+                                    <h4 class="font-semibold text-charcoal mb-2">Biology</h4>
+                                    <p class="text-sm text-warm-gray">Advanced biological sciences and research methods</p>
+                                </div>
+                                <div class="bg-soft-blue/10 p-4 rounded-lg">
+                                    <h4 class="font-semibold text-charcoal mb-2">Media Studies</h4>
+                                    <p class="text-sm text-warm-gray">Digital media production and content creation</p>
+                                </div>
+                                <div class="bg-copper/10 p-4 rounded-lg">
+                                    <h4 class="font-semibold text-charcoal mb-2">Applied ICT</h4>
+                                    <p class="text-sm text-warm-gray">Practical information and communication technology</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- GCSE Achievements -->
+                    <div class="timeline-item flex items-start">
+                        <div class="flex-shrink-0 w-16 h-16 bg-soft-blue rounded-full flex items-center justify-center text-white font-bold text-xl relative z-10">
+                            GCSE
+                        </div>
+                        <div class="ml-8 bg-white rounded-xl p-8 shadow-lg flex-1">
+                            <h3 class="font-display text-2xl font-semibold text-charcoal mb-3">GCSE Achievements</h3>
+                            <p class="text-warm-gray mb-4">Strong academic foundation across core subjects</p>
+                            <div class="grid md:grid-cols-5 gap-3">
+                                <span class="bg-deep-teal/20 text-deep-teal px-3 py-2 rounded-lg text-center font-semibold">Mathematics</span>
+                                <span class="bg-sage/20 text-sage px-3 py-2 rounded-lg text-center font-semibold">Chemistry</span>
+                                <span class="bg-soft-blue/20 text-soft-blue px-3 py-2 rounded-lg text-center font-semibold">Physics</span>
+                                <span class="bg-copper/20 text-copper px-3 py-2 rounded-lg text-center font-semibold">Biology</span>
+                                <span class="bg-warm-gray/20 text-warm-gray px-3 py-2 rounded-lg text-center font-semibold">English Literature</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Personal Traits -->
+    <section class="py-20 bg-white">
+        <div class="max-w-6xl mx-auto px-6">
+            <div class="text-center mb-16">
+                <h2 class="font-display text-4xl md:text-5xl font-bold text-charcoal mb-6">Personal Traits</h2>
+                <p class="text-xl text-warm-gray max-w-2xl mx-auto">
+                    Core characteristics that drive my approach to learning, problem-solving, and creative work.
+                </p>
+            </div>
+            
+            <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
+                <div class="text-center p-8 bg-cream rounded-2xl card-hover">
+                    <div class="w-16 h-16 bg-sage rounded-full flex items-center justify-center mx-auto mb-4">
+                        <svg class="w-8 h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"></path>
+                        </svg>
+                    </div>
+                    <h3 class="font-display text-xl font-semibold text-charcoal mb-3">Analytical Mindset</h3>
+                    <p class="text-warm-gray">Systematic approach to problem-solving with attention to detail and logical thinking.</p>
+                </div>
+                
+                <div class="text-center p-8 bg-cream rounded-2xl card-hover">
+                    <div class="w-16 h-16 bg-soft-blue rounded-full flex items-center justify-center mx-auto mb-4">
+                        <svg class="w-8 h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.746 0 3.332.477 4.5 1.253v13C19.832 18.477 18.246 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"></path>
+                        </svg>
+                    </div>
+                    <h3 class="font-display text-xl font-semibold text-charcoal mb-3">Curious Learner</h3>
+                    <p class="text-warm-gray">Self-directed learning approach with genuine curiosity about technology and science.</p>
+                </div>
+                
+                <div class="text-center p-8 bg-cream rounded-2xl card-hover">
+                    <div class="w-16 h-16 bg-copper rounded-full flex items-center justify-center mx-auto mb-4">
+                        <svg class="w-8 h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19.428 15.428a2 2 0 00-1.022-.547l-2.387-.477a6 6 0 00-3.86.517l-.318.158a6 6 0 01-3.86.517L6.05 15.21a2 2 0 00-1.806.547M8 4h8l-1 1v5.172a2 2 0 00.586 1.414l5 5c1.26 1.26.367 3.414-1.415 3.414H4.828c-1.782 0-2.674-2.154-1.414-3.414l5-5A2 2 0 009 10.172V5L8 4z"></path>
+                        </svg>
+                    </div>
+                    <h3 class="font-display text-xl font-semibold text-charcoal mb-3">Detail-Oriented</h3>
+                    <p class="text-warm-gray">Meticulous attention to detail in both practical and digital work environments.</p>
+                </div>
+                
+                <div class="text-center p-8 bg-cream rounded-2xl card-hover">
+                    <div class="w-16 h-16 bg-deep-teal rounded-full flex items-center justify-center mx-auto mb-4">
+                        <svg class="w-8 h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2V6zM14 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2zM14 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z"></path>
+                        </svg>
+                    </div>
+                    <h3 class="font-display text-xl font-semibold text-charcoal mb-3">Adaptable</h3>
+                    <p class="text-warm-gray">Able to integrate knowledge from multiple subjects and adapt to new challenges.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Interactive Interest Matcher -->
+    <section class="py-20 bg-cream">
+        <div class="max-w-4xl mx-auto px-6">
+            <div class="text-center mb-12">
+                <h2 class="font-display text-4xl md:text-5xl font-bold text-charcoal mb-6">Find Your Connection</h2>
+                <p class="text-xl text-warm-gray">
+                    Discover how our interests align through this interactive matcher. Answer a few questions to see personalized recommendations.
+                </p>
+            </div>
+            
+            <div class="quiz-container rounded-2xl p-8">
+                <div id="quiz-start" class="text-center">
+                    <h3 class="font-display text-2xl font-semibold text-charcoal mb-4">Ready to Connect?</h3>
+                    <p class="text-warm-gray mb-8">Answer 5 quick questions to discover shared interests and potential collaboration areas.</p>
+                    <button id="start-quiz" class="bg-sage hover:bg-deep-teal text-white px-8 py-4 rounded-lg font-semibold transition-all duration-300 transform hover:scale-105">
+                        Start Interest Matcher
+                    </button>
+                </div>
+                
+                <div id="quiz-questions" class="hidden">
+                    <div class="mb-6">
+                        <div class="flex justify-between items-center mb-2">
+                            <span class="text-sm text-warm-gray">Question <span id="current-question">1</span> of 5</span>
+                            <span class="text-sm text-warm-gray"><span id="progress-percent">20</span>%</span>
+                        </div>
+                        <div class="w-full bg-warm-gray/20 rounded-full h-2">
+                            <div id="progress-bar" class="progress-bar bg-sage h-2 rounded-full" style="width: 20%"></div>
+                        </div>
+                    </div>
+                    
+                    <div id="question-container">
+                        <!-- Questions will be dynamically inserted here -->
+                    </div>
+                    
+                    <div class="flex justify-between mt-8">
+                        <button id="prev-question" class="bg-warm-gray hover:bg-charcoal text-white px-6 py-3 rounded-lg font-semibold transition-colors hidden">
+                            Previous
+                        </button>
+                        <button id="next-question" class="bg-sage hover:bg-deep-teal text-white px-6 py-3 rounded-lg font-semibold transition-colors ml-auto">
+                            Next
+                        </button>
+                    </div>
+                </div>
+                
+                <div id="quiz-results" class="hidden text-center">
+                    <h3 class="font-display text-2xl font-semibold text-charcoal mb-6">Your Personalized Recommendations</h3>
+                    <div id="results-content">
+                        <!-- Results will be dynamically inserted here -->
+                    </div>
+                    <button id="restart-quiz" class="mt-8 bg-sage hover:bg-deep-teal text-white px-8 py-4 rounded-lg font-semibold transition-all duration-300">
+                        Take Quiz Again
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Interests & Hobbies -->
+    <section class="py-20 bg-white">
+        <div class="max-w-6xl mx-auto px-6">
+            <div class="text-center mb-16">
+                <h2 class="font-display text-4xl md:text-5xl font-bold text-charcoal mb-6">Interests & Hobbies</h2>
+                <p class="text-xl text-warm-gray max-w-2xl mx-auto">
+                    Beyond academics, I enjoy hands-on projects that combine technical skills with creative exploration.
+                </p>
+            </div>
+            
+            <div class="grid md:grid-cols-3 gap-8">
+                <div class="bg-cream rounded-2xl p-8 card-hover">
+                    <div class="w-16 h-16 bg-sage rounded-full flex items-center justify-center mb-6">
+                        <svg class="w-8 h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path>
+                        </svg>
+                    </div>
+                    <h3 class="font-display text-xl font-semibold text-charcoal mb-4">Technology & Electronics</h3>
+                    <p class="text-warm-gray mb-4">
+                        Self-directed projects including research into e-scooter technology and self-balancing boards. Enjoy exploring the practical applications of electronic systems.
+                    </p>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="bg-sage/20 text-sage px-3 py-1 rounded-full text-sm font-mono">Electronics</span>
+                        <span class="bg-sage/20 text-sage px-3 py-1 rounded-full text-sm font-mono">Research</span>
+                        <span class="bg-sage/20 text-sage px-3 py-1 rounded-full text-sm font-mono">Innovation</span>
+                    </div>
+                </div>
+                
+                <div class="bg-cream rounded-2xl p-8 card-hover">
+                    <div class="w-16 h-16 bg-soft-blue rounded-full flex items-center justify-center mb-6">
+                        <svg class="w-8 h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 10l4.553-2.276A1 1 0 0121 8.618v6.764a1 1 0 01-1.447.894L15 14M5 18h8a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z"></path>
+                        </svg>
+                    </div>
+                    <h3 class="font-display text-xl font-semibold text-charcoal mb-4">Creative Media</h3>
+                    <p class="text-warm-gray mb-4">
+                        Media studies projects involving content creation, digital media production, and creative problem-solving through visual communication.
+                    </p>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="bg-soft-blue/20 text-soft-blue px-3 py-1 rounded-full text-sm font-mono">Media</span>
+                        <span class="bg-soft-blue/20 text-soft-blue px-3 py-1 rounded-full text-sm font-mono">Design</span>
+                        <span class="bg-soft-blue/20 text-soft-blue px-3 py-1 rounded-full text-sm font-mono">Content</span>
+                    </div>
+                </div>
+                
+                <div class="bg-cream rounded-2xl p-8 card-hover">
+                    <div class="w-16 h-16 bg-copper rounded-full flex items-center justify-center mb-6">
+                        <svg class="w-8 h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19.428 15.428a2 2 0 00-1.022-.547l-2.387-.477a6 6 0 00-3.86.517l-.318.158a6 6 0 01-3.86.517L6.05 15.21a2 2 0 00-1.806.547M8 4h8l-1 1v5.172a2 2 0 00.586 1.414l5 5c1.26 1.26.367 3.414-1.415 3.414H4.828c-1.782 0-2.674-2.154-1.414-3.414l5-5A2 2 0 009 10.172V5L8 4z"></path>
+                        </svg>
+                    </div>
+                    <h3 class="font-display text-xl font-semibold text-charcoal mb-4">Science Exploration</h3>
+                    <p class="text-warm-gray mb-4">
+                        Deep interest in biology and chemistry, with practical lab experience and a passion for scientific discovery and methodology.
+                    </p>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="bg-copper/20 text-copper px-3 py-1 rounded-full text-sm font-mono">Biology</span>
+                        <span class="bg-copper/20 text-copper px-3 py-1 rounded-full text-sm font-mono">Chemistry</span>
+                        <span class="bg-copper/20 text-copper px-3 py-1 rounded-full text-sm font-mono">Research</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Call to Action -->
+    <section class="py-20 bg-charcoal text-white">
+        <div class="max-w-4xl mx-auto px-6 text-center">
+            <h2 class="font-display text-4xl md:text-5xl font-bold mb-6">Let's Work Together</h2>
+            <p class="text-xl text-white/90 mb-12 max-w-2xl mx-auto">
+                Interested in collaborating on projects that combine technology, science, and creativity? I'd love to explore potential opportunities.
+            </p>
+            <div class="flex flex-col sm:flex-row gap-4 justify-center">
+                <a href="contact.html" class="bg-sage hover:bg-deep-teal text-white px-8 py-4 rounded-lg font-body font-semibold transition-all duration-300 transform hover:scale-105">
+                    Get In Touch
+                </a>
+                <a href="projects.html" class="border-2 border-white text-white hover:bg-white hover:text-charcoal px-8 py-4 rounded-lg font-body font-semibold transition-all duration-300">
+                    View My Projects
+                </a>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Footer -->
+    <footer class="bg-white py-8 border-t border-warm-gray/20">
+        <div class="max-w-6xl mx-auto px-6 text-center">
+            <p class="text-warm-gray font-body">
+                © 2024 Tom Rynn. Crafted with analytical precision and creative flair.
+            </p>
+        </div>
+    </footer>
+    
+    <script src="main.js"></script>
+    <script>
+        // About page specific functionality
+        document.addEventListener('DOMContentLoaded', function() {
+            initializeAboutPage();
+        });
+        
+        function initializeAboutPage() {
+            initializeTimelineAnimations();
+            initializeInterestMatcher();
+        }
+        
+        // Timeline animations
+        function initializeTimelineAnimations() {
+            const observer = new IntersectionObserver(function(entries) {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('animate');
+                    }
+                });
+            }, { threshold: 0.3 });
+            
+            document.querySelectorAll('.timeline-item').forEach(item => {
+                observer.observe(item);
+            });
+        }
+        
+        // Interest matcher quiz
+        function initializeInterestMatcher() {
+            const questions = [
+                {
+                    question: "What type of projects excite you most?",
+                    options: [
+                        { text: "Technical problem-solving and engineering challenges", value: "tech" },
+                        { text: "Creative media and content creation", value: "media" },
+                        { text: "Scientific research and discovery", value: "science" },
+                        { text: "Cross-disciplinary innovation", value: "combined" }
+                    ]
+                },
+                {
+                    question: "How do you prefer to learn new skills?",
+                    options: [
+                        { text: "Hands-on experimentation", value: "practical" },
+                        { text: "Structured academic study", value: "academic" },
+                        { text: "Self-directed research", value: "independent" },
+                        { text: "Collaborative projects", value: "collaborative" }
+                    ]
+                },
+                {
+                    question: "What motivates you in your work?",
+                    options: [
+                        { text: "Solving complex technical problems", value: "tech" },
+                        { text: "Creating impactful visual content", value: "media" },
+                        { text: "Understanding how things work", value: "science" },
+                        { text: "Building practical solutions", value: "practical" }
+                    ]
+                },
+                {
+                    question: "Which skill area would you like to develop further?",
+                    options: [
+                        { text: "Programming and software development", value: "tech" },
+                        { text: "Digital media production", value: "media" },
+                        { text: "Scientific research methods", value: "science" },
+                        { text: "Project management and collaboration", value: "combined" }
+                    ]
+                },
+                {
+                    question: "What type of collaboration interests you?",
+                    options: [
+                        { text: "Technical development projects", value: "tech" },
+                        { text: "Creative media campaigns", value: "media" },
+                        { text: "Research and development", value: "science" },
+                        { text: "Multi-disciplinary innovation", value: "combined" }
+                    ]
+                }
+            ];
+            
+            let currentQuestion = 0;
+            let answers = [];
+            
+            const startBtn = document.getElementById('start-quiz');
+            const startScreen = document.getElementById('quiz-start');
+            const questionsScreen = document.getElementById('quiz-questions');
+            const resultsScreen = document.getElementById('quiz-results');
+            const questionContainer = document.getElementById('question-container');
+            const nextBtn = document.getElementById('next-question');
+            const prevBtn = document.getElementById('prev-question');
+            const restartBtn = document.getElementById('restart-quiz');
+            
+            startBtn.addEventListener('click', startQuiz);
+            nextBtn.addEventListener('click', nextQuestion);
+            prevBtn.addEventListener('click', prevQuestion);
+            restartBtn.addEventListener('click', restartQuiz);
+            
+            function startQuiz() {
+                startScreen.classList.add('hidden');
+                questionsScreen.classList.remove('hidden');
+                showQuestion(0);
+            }
+            
+            function showQuestion(index) {
+                const question = questions[index];
+                questionContainer.innerHTML = `
+                    <h3 class="font-display text-xl font-semibold text-charcoal mb-6">${question.question}</h3>
+                    <div class="space-y-3">
+                        ${question.options.map((option, i) => `
+                            <div class="quiz-option border-2 border-warm-gray/20 rounded-lg p-4" data-value="${option.value}">
+                                ${option.text}
+                            </div>
+                        `).join('')}
+                    </div>
+                `;
+                
+                // Update progress
+                document.getElementById('current-question').textContent = index + 1;
+                const progress = ((index + 1) / questions.length) * 100;
+                document.getElementById('progress-percent').textContent = Math.round(progress);
+                document.getElementById('progress-bar').style.width = progress + '%';
+                
+                // Update navigation
+                prevBtn.classList.toggle('hidden', index === 0);
+                nextBtn.textContent = index === questions.length - 1 ? 'Get Results' : 'Next';
+                
+                // Add click handlers to options
+                document.querySelectorAll('.quiz-option').forEach(option => {
+                    option.addEventListener('click', function() {
+                        document.querySelectorAll('.quiz-option').forEach(opt => opt.classList.remove('selected'));
+                        this.classList.add('selected');
+                        answers[index] = this.dataset.value;
+                    });
+                });
+            }
+            
+            function nextQuestion() {
+                if (!answers[currentQuestion]) {
+                    alert('Please select an answer before continuing.');
+                    return;
+                }
+                
+                if (currentQuestion === questions.length - 1) {
+                    showResults();
+                } else {
+                    currentQuestion++;
+                    showQuestion(currentQuestion);
+                }
+            }
+            
+            function prevQuestion() {
+                if (currentQuestion > 0) {
+                    currentQuestion--;
+                    showQuestion(currentQuestion);
+                }
+            }
+            
+            function showResults() {
+                // Calculate results
+                const score = answers.reduce((acc, answer) => {
+                    acc[answer] = (acc[answer] || 0) + 1;
+                    return acc;
+                }, {});
+                
+                const topCategory = Object.keys(score).reduce((a, b) => score[a] > score[b] ? a : b);
+                
+                const recommendations = {
+                    tech: {
+                        title: "Technology & Engineering Focus",
+                        description: "We share a passion for technical problem-solving and engineering challenges.",
+                        projects: ["E-scooter research project", "Applied ICT solutions", "Electronics experimentation"],
+                        collaboration: "Perfect for technical development projects, programming collaborations, and engineering research."
+                    },
+                    media: {
+                        title: "Creative Media Alignment",
+                        description: "Our interests align in creative content and digital media production.",
+                        projects: ["Digital media portfolio", "Content creation projects", "Visual communication work"],
+                        collaboration: "Great for creative campaigns, media production, and design-focused collaborations."
+                    },
+                    science: {
+                        title: "Scientific Research Connection",
+                        description: "We both enjoy scientific discovery and research methodology.",
+                        projects: ["Biology practical work", "Chemistry experiments", "Research methodology"],
+                        collaboration: "Ideal for research projects, scientific analysis, and laboratory work."
+                    },
+                    combined: {
+                        title: "Multi-Disciplinary Synergy",
+                        description: "We share interests across multiple domains with a holistic approach.",
+                        projects: ["Cross-disciplinary projects", "Integrated solutions", "Innovation initiatives"],
+                        collaboration: "Perfect for complex projects requiring diverse skills and perspectives."
+                    },
+                    practical: {
+                        title: "Hands-On Approach",
+                        description: "We both prefer practical, hands-on learning and problem-solving.",
+                        projects: ["Practical IT projects", "Experimental work", "Applied solutions"],
+                        collaboration: "Great for projects requiring practical implementation and testing."
+                    }
+                };
+                
+                const result = recommendations[topCategory] || recommendations.combined;
+                
+                questionsScreen.classList.add('hidden');
+                resultsScreen.classList.remove('hidden');
+                
+                document.getElementById('results-content').innerHTML = `
+                    <div class="bg-white rounded-xl p-8 mb-6">
+                        <h4 class="font-display text-xl font-semibold text-sage mb-4">${result.title}</h4>
+                        <p class="text-warm-gray mb-6">${result.description}</p>
+                        
+                        <div class="mb-6">
+                            <h5 class="font-semibold text-charcoal mb-3">Relevant Projects:</h5>
+                            <ul class="space-y-2">
+                                ${result.projects.map(project => `
+                                    <li class="flex items-center text-warm-gray">
+                                        <svg class="w-4 h-4 text-sage mr-2" fill="currentColor" viewBox="0 0 20 20">
+                                            <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"></path>
+                                        </svg>
+                                        ${project}
+                                    </li>
+                                `).join('')}
+                            </ul>
+                        </div>
+                        
+                        <div class="bg-sage/10 rounded-lg p-4">
+                            <h5 class="font-semibold text-charcoal mb-2">Collaboration Potential:</h5>
+                            <p class="text-warm-gray">${result.collaboration}</p>
+                        </div>
+                    </div>
+                    
+                    <div class="text-center">
+                        <p class="text-warm-gray mb-4">Interested in exploring collaboration opportunities?</p>
+                        <a href="contact.html" class="bg-sage hover:bg-deep-teal text-white px-8 py-4 rounded-lg font-semibold transition-all duration-300 transform hover:scale-105">
+                            Get In Touch
+                        </a>
+                    </div>
+                `;
+            }
+            
+            function restartQuiz() {
+                currentQuestion = 0;
+                answers = [];
+                resultsScreen.classList.add('hidden');
+                startScreen.classList.remove('hidden');
+            }
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,775 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tom Rynn's Projects - Technology, Science & Creative Work</title>
+    <meta name="description" content="Explore Tom Rynn's portfolio of projects spanning technology, science, and creative media. Independent research, applied ICT solutions, and innovative problem-solving.">
+    
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    
+    <!-- Core Libraries -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/animejs/3.2.1/anime.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/typed.js/2.0.12/typed.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/echarts/5.4.3/echarts.min.js"></script>
+    <link rel="stylesheet" href="https://unpkg.com/splitting@1.0.6/dist/splitting.css">
+    <script src="https://unpkg.com/splitting@1.0.6/dist/splitting.min.js"></script>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        charcoal: '#2C2C2C',
+                        sage: '#7A8471',
+                        'soft-blue': '#6B7AA0',
+                        'warm-gray': '#8B8680',
+                        cream: '#F5F3F0',
+                        copper: '#B87333',
+                        'deep-teal': '#4A6741'
+                    },
+                    fontFamily: {
+                        'display': ['Playfair Display', 'serif'],
+                        'body': ['Inter', 'sans-serif'],
+                        'mono': ['JetBrains Mono', 'monospace']
+                    }
+                }
+            }
+        }
+    </script>
+    
+    <style>
+        body {
+            background: linear-gradient(135deg, #FAFAFA 0%, #F5F3F0 100%);
+            font-family: 'Inter', sans-serif;
+        }
+        
+        .text-gradient {
+            background: linear-gradient(135deg, #7A8471, #6B7AA0);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .card-hover {
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        
+        .card-hover:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 40px rgba(44, 44, 44, 0.1);
+        }
+        
+        .nav-link {
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: linear-gradient(90deg, #7A8471, #6B7AA0);
+            transition: width 0.3s ease;
+        }
+        
+        .nav-link:hover::after {
+            width: 100%;
+        }
+        
+        .filter-btn {
+            transition: all 0.3s ease;
+        }
+        
+        .filter-btn.active {
+            background: #7A8471;
+            color: white;
+        }
+        
+        .project-card {
+            opacity: 1;
+            transform: scale(1);
+            transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        
+        .project-card.hidden {
+            opacity: 0;
+            transform: scale(0.8);
+            pointer-events: none;
+        }
+        
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(44, 44, 44, 0.8);
+            z-index: 1000;
+            backdrop-filter: blur(10px);
+        }
+        
+        .modal.active {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .modal-content {
+            background: white;
+            border-radius: 1rem;
+            max-width: 800px;
+            max-height: 90vh;
+            overflow-y: auto;
+            margin: 2rem;
+            animation: modalSlideIn 0.3s ease-out;
+        }
+        
+        @keyframes modalSlideIn {
+            from {
+                opacity: 0;
+                transform: translateY(50px) scale(0.9);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+        
+        .timeline-container {
+            position: relative;
+        }
+        
+        .timeline-line {
+            position: absolute;
+            left: 2rem;
+            top: 0;
+            bottom: 0;
+            width: 2px;
+            background: linear-gradient(to bottom, #7A8471, #6B7AA0);
+        }
+        
+        .timeline-item {
+            position: relative;
+            margin-left: 4rem;
+            margin-bottom: 2rem;
+            opacity: 0;
+            transform: translateX(-50px);
+            transition: all 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        
+        .timeline-item.animate {
+            opacity: 1;
+            transform: translateX(0);
+        }
+        
+        .timeline-marker {
+            position: absolute;
+            left: -4.5rem;
+            top: 1rem;
+            width: 1rem;
+            height: 1rem;
+            background: #7A8471;
+            border-radius: 50%;
+            border: 3px solid white;
+            box-shadow: 0 2px 8px rgba(44, 44, 44, 0.1);
+        }
+    </style>
+</head>
+<body class="text-charcoal">
+    <!-- Navigation -->
+    <nav class="fixed top-0 left-0 right-0 z-50 bg-white/90 backdrop-blur-md border-b border-warm-gray/20">
+        <div class="max-w-6xl mx-auto px-6 py-4">
+            <div class="flex items-center justify-between">
+                <div class="font-display font-semibold text-xl text-charcoal">
+                    <a href="index.html">Tom Rynn</a>
+                </div>
+                <div class="hidden md:flex space-x-8">
+                    <a href="index.html" class="nav-link font-body font-medium text-charcoal hover:text-sage transition-colors">Home</a>
+                    <a href="about.html" class="nav-link font-body font-medium text-charcoal hover:text-sage transition-colors">About</a>
+                    <a href="projects.html" class="nav-link font-body font-medium text-sage">Projects</a>
+                    <a href="contact.html" class="nav-link font-body font-medium text-charcoal hover:text-sage transition-colors">Contact</a>
+                </div>
+                <button id="mobile-menu-btn" class="md:hidden p-2">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+                    </svg>
+                </button>
+            </div>
+        </div>
+        
+        <!-- Mobile Menu -->
+        <div id="mobile-menu" class="hidden md:hidden bg-white border-t border-warm-gray/20">
+            <div class="px-6 py-4 space-y-4">
+                <a href="index.html" class="block font-body font-medium text-charcoal hover:text-sage transition-colors">Home</a>
+                <a href="about.html" class="block font-body font-medium text-charcoal hover:text-sage transition-colors">About</a>
+                <a href="projects.html" class="block font-body font-medium text-sage">Projects</a>
+                <a href="contact.html" class="block font-body font-medium text-charcoal hover:text-sage transition-colors">Contact</a>
+            </div>
+        </div>
+    </nav>
+    
+    <!-- Hero Section -->
+    <section class="pt-32 pb-20 bg-white">
+        <div class="max-w-6xl mx-auto px-6">
+            <div class="text-center mb-16">
+                <h1 class="font-display text-5xl md:text-6xl font-bold text-charcoal mb-6">
+                    My <span class="text-gradient">Projects</span>
+                </h1>
+                <p class="text-xl text-warm-gray max-w-3xl mx-auto mb-8">
+                    A collection of work spanning technology, science, and creative media. Each project represents an exploration of practical problem-solving, analytical thinking, and creative innovation.
+                </p>
+                <div class="flex flex-wrap justify-center gap-4">
+                    <span class="bg-sage/20 text-sage px-4 py-2 rounded-full font-mono text-sm">Technology</span>
+                    <span class="bg-soft-blue/20 text-soft-blue px-4 py-2 rounded-full font-mono text-sm">Science</span>
+                    <span class="bg-copper/20 text-copper px-4 py-2 rounded-full font-mono text-sm">Media</span>
+                    <span class="bg-deep-teal/20 text-deep-teal px-4 py-2 rounded-full font-mono text-sm">Research</span>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Project Filters -->
+    <section class="py-8 bg-cream">
+        <div class="max-w-6xl mx-auto px-6">
+            <div class="flex flex-wrap justify-center gap-4 mb-8">
+                <button class="filter-btn active bg-white text-charcoal px-6 py-3 rounded-lg font-semibold border-2 border-warm-gray/20" data-filter="all">
+                    All Projects
+                </button>
+                <button class="filter-btn bg-white text-charcoal px-6 py-3 rounded-lg font-semibold border-2 border-warm-gray/20" data-filter="technology">
+                    Technology
+                </button>
+                <button class="filter-btn bg-white text-charcoal px-6 py-3 rounded-lg font-semibold border-2 border-warm-gray/20" data-filter="science">
+                    Science
+                </button>
+                <button class="filter-btn bg-white text-charcoal px-6 py-3 rounded-lg font-semibold border-2 border-warm-gray/20" data-filter="media">
+                    Media
+                </button>
+                <button class="filter-btn bg-white text-charcoal px-6 py-3 rounded-lg font-semibold border-2 border-warm-gray/20" data-filter="research">
+                    Research
+                </button>
+            </div>
+            
+            <div class="text-center">
+                <input type="text" id="search-input" placeholder="Search projects..." class="bg-white border-2 border-warm-gray/20 rounded-lg px-4 py-3 w-full max-w-md font-body focus:border-sage focus:outline-none transition-colors">
+            </div>
+        </div>
+    </section>
+    
+    <!-- Projects Grid -->
+    <section class="py-20 bg-white">
+        <div class="max-w-6xl mx-auto px-6">
+            <div id="projects-grid" class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Project 1: E-Scooter Research -->
+                <div class="project-card card-hover bg-cream rounded-2xl overflow-hidden shadow-lg" data-category="technology research" data-title="E-Scooter Research Project">
+                    <div class="h-48 bg-gradient-to-br from-sage to-deep-teal flex items-center justify-center">
+                        <svg class="w-16 h-16 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path>
+                        </svg>
+                    </div>
+                    <div class="p-6">
+                        <div class="flex flex-wrap gap-2 mb-4">
+                            <span class="bg-sage/20 text-sage px-3 py-1 rounded-full text-sm font-mono">Technology</span>
+                            <span class="bg-deep-teal/20 text-deep-teal px-3 py-1 rounded-full text-sm font-mono">Research</span>
+                        </div>
+                        <h3 class="font-display text-xl font-semibold text-charcoal mb-3">E-Scooter Research Project</h3>
+                        <p class="text-warm-gray mb-4">
+                            Independent research into electric scooter mechanics, electronics, and optimization. Exploring battery efficiency, motor control systems, and safety mechanisms.
+                        </p>
+                        <div class="flex items-center justify-between">
+                            <span class="text-sm text-warm-gray font-mono">2024 • Research</span>
+                            <button class="text-sage hover:text-deep-teal font-semibold transition-colors" onclick="openModal('project1')">
+                                Learn More →
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Project 2: Applied ICT Solutions -->
+                <div class="project-card card-hover bg-cream rounded-2xl overflow-hidden shadow-lg" data-category="technology" data-title="Applied ICT Solutions">
+                    <div class="h-48 bg-gradient-to-br from-soft-blue to-sage flex items-center justify-center">
+                        <svg class="w-16 h-16 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 3v2m6-2v2M9 19v2m6-2v2M5 9H3m2 6H3m18-6h-2m2 6h-2M7 19h10a2 2 0 002-2V7a2 2 0 00-2-2H7a2 2 0 00-2 2v10a2 2 0 002 2zM9 9h6v6H9V9z"></path>
+                        </svg>
+                    </div>
+                    <div class="p-6">
+                        <div class="flex flex-wrap gap-2 mb-4">
+                            <span class="bg-soft-blue/20 text-soft-blue px-3 py-1 rounded-full text-sm font-mono">Technology</span>
+                            <span class="bg-sage/20 text-sage px-3 py-1 rounded-full text-sm font-mono">Programming</span>
+                        </div>
+                        <h3 class="font-display text-xl font-semibold text-charcoal mb-3">Applied ICT Solutions</h3>
+                        <p class="text-warm-gray mb-4">
+                            Practical IT projects focusing on data organization, analysis, and digital solution development. Database design, automation scripts, and system optimization.
+                        </p>
+                        <div class="flex items-center justify-between">
+                            <span class="text-sm text-warm-gray font-mono">2023-2024 • Coursework</span>
+                            <button class="text-sage hover:text-deep-teal font-semibold transition-colors" onclick="openModal('project2')">
+                                Learn More →
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Project 3: Media Portfolio -->
+                <div class="project-card card-hover bg-cream rounded-2xl overflow-hidden shadow-lg" data-category="media" data-title="Digital Media Portfolio">
+                    <div class="h-48 bg-gradient-to-br from-copper to-soft-blue flex items-center justify-center">
+                        <svg class="w-16 h-16 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 10l4.553-2.276A1 1 0 0121 8.618v6.764a1 1 0 01-1.447.894L15 14M5 18h8a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z"></path>
+                        </svg>
+                    </div>
+                    <div class="p-6">
+                        <div class="flex flex-wrap gap-2 mb-4">
+                            <span class="bg-copper/20 text-copper px-3 py-1 rounded-full text-sm font-mono">Media</span>
+                            <span class="bg-soft-blue/20 text-soft-blue px-3 py-1 rounded-full text-sm font-mono">Design</span>
+                        </div>
+                        <h3 class="font-display text-xl font-semibold text-charcoal mb-3">Digital Media Portfolio</h3>
+                        <p class="text-warm-gray mb-4">
+                            Collection of media studies projects including content creation, digital storytelling, and visual communication design. Focus on effective message delivery.
+                        </p>
+                        <div class="flex items-center justify-between">
+                            <span class="text-sm text-warm-gray font-mono">2023-2024 • Coursework</span>
+                            <button class="text-sage hover:text-deep-teal font-semibold transition-colors" onclick="openModal('project3')">
+                                Learn More →
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Project 4: Biology Practical Work -->
+                <div class="project-card card-hover bg-cream rounded-2xl overflow-hidden shadow-lg" data-category="science research" data-title="Biology Practical Research">
+                    <div class="h-48 bg-gradient-to-br from-deep-teal to-copper flex items-center justify-center">
+                        <svg class="w-16 h-16 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19.428 15.428a2 2 0 00-1.022-.547l-2.387-.477a6 6 0 00-3.86.517l-.318.158a6 6 0 01-3.86.517L6.05 15.21a2 2 0 00-1.806.547M8 4h8l-1 1v5.172a2 2 0 00.586 1.414l5 5c1.26 1.26.367 3.414-1.415 3.414H4.828c-1.782 0-2.674-2.154-1.414-3.414l5-5A2 2 0 009 10.172V5L8 4z"></path>
+                        </svg>
+                    </div>
+                    <div class="p-6">
+                        <div class="flex flex-wrap gap-2 mb-4">
+                            <span class="bg-deep-teal/20 text-deep-teal px-3 py-1 rounded-full text-sm font-mono">Science</span>
+                            <span class="bg-copper/20 text-copper px-3 py-1 rounded-full text-sm font-mono">Research</span>
+                        </div>
+                        <h3 class="font-display text-xl font-semibold text-charcoal mb-3">Biology Practical Research</h3>
+                        <p class="text-warm-gray mb-4">
+                            Advanced biology practical work involving experimental design, data collection, and scientific analysis. Laboratory techniques and research methodology.
+                        </p>
+                        <div class="flex items-center justify-between">
+                            <span class="text-sm text-warm-gray font-mono">2024 • Practical</span>
+                            <button class="text-sage hover:text-deep-teal font-semibold transition-colors" onclick="openModal('project4')">
+                                Learn More →
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Project 5: Self-Balancing Board Research -->
+                <div class="project-card card-hover bg-cream rounded-2xl overflow-hidden shadow-lg" data-category="technology research" data-title="Self-Balancing Board Research">
+                    <div class="h-48 bg-gradient-to-br from-sage to-copper flex items-center justify-center">
+                        <svg class="w-16 h-16 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6V4m0 2a2 2 0 100 4m0-4a2 2 0 110 4m-6 8a2 2 0 100-4m0 4a2 2 0 100 4m0-4v2m0-6V4m6 6v10m6-2a2 2 0 100-4m0 4a2 2 0 100 4m0-4v2m0-6V4"></path>
+                        </svg>
+                    </div>
+                    <div class="p-6">
+                        <div class="flex flex-wrap gap-2 mb-4">
+                            <span class="bg-sage/20 text-sage px-3 py-1 rounded-full text-sm font-mono">Technology</span>
+                            <span class="bg-copper/20 text-copper px-3 py-1 rounded-full text-sm font-mono">Engineering</span>
+                        </div>
+                        <h3 class="font-display text-xl font-semibold text-charcoal mb-3">Self-Balancing Board Research</h3>
+                        <p class="text-warm-gray mb-4">
+                            Investigation into self-balancing technology, gyroscopic systems, and control mechanisms. Exploring the physics and engineering behind balance systems.
+                        </p>
+                        <div class="flex items-center justify-between">
+                            <span class="text-sm text-warm-gray font-mono">2024 • Research</span>
+                            <button class="text-sage hover:text-deep-teal font-semibold transition-colors" onclick="openModal('project5')">
+                                Learn More →
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Project 6: Chemistry Lab Analysis -->
+                <div class="project-card card-hover bg-cream rounded-2xl overflow-hidden shadow-lg" data-category="science research" data-title="Chemistry Lab Analysis">
+                    <div class="h-48 bg-gradient-to-br from-copper to-deep-teal flex items-center justify-center">
+                        <svg class="w-16 h-16 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"></path>
+                        </svg>
+                    </div>
+                    <div class="p-6">
+                        <div class="flex flex-wrap gap-2 mb-4">
+                            <span class="bg-copper/20 text-copper px-3 py-1 rounded-full text-sm font-mono">Science</span>
+                            <span class="bg-deep-teal/20 text-deep-teal px-3 py-1 rounded-full text-sm font-mono">Analysis</span>
+                        </div>
+                        <h3 class="font-display text-xl font-semibold text-charcoal mb-3">Chemistry Lab Analysis</h3>
+                        <p class="text-warm-gray mb-4">
+                            Comprehensive chemistry practical work including quantitative analysis, spectroscopy, and chemical synthesis. Focus on accurate measurement and analysis.
+                        </p>
+                        <div class="flex items-center justify-between">
+                            <span class="text-sm text-warm-gray font-mono">2023-2024 • Laboratory</span>
+                            <button class="text-sage hover:text-deep-teal font-semibold transition-colors" onclick="openModal('project6')">
+                                Learn More →
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div id="no-results" class="hidden text-center py-16">
+                <div class="text-warm-gray mb-4">
+                    <svg class="w-16 h-16 mx-auto mb-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.172 16.172a4 4 0 015.656 0M9 12h6m-6-4h6m2 5.291A7.962 7.962 0 0112 15c-2.34 0-4.467-.881-6.08-2.33m0 0l-.431-.431A7.963 7.963 0 016 10a8 8 0 1116 0 8.001 8.001 0 01-1.651 4.961l-.43.43M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path>
+                    </svg>
+                </div>
+                <h3 class="font-display text-2xl font-semibold text-charcoal mb-2">No projects found</h3>
+                <p class="text-warm-gray">Try adjusting your search or filter criteria</p>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Project Timeline -->
+    <section class="py-20 bg-cream">
+        <div class="max-w-6xl mx-auto px-6">
+            <div class="text-center mb-16">
+                <h2 class="font-display text-4xl md:text-5xl font-bold text-charcoal mb-6">Project Timeline</h2>
+                <p class="text-xl text-warm-gray max-w-2xl mx-auto">
+                    A chronological view of project development and key milestones in my academic and personal journey.
+                </p>
+            </div>
+            
+            <div class="timeline-container max-w-4xl mx-auto">
+                <div class="timeline-line"></div>
+                
+                <div class="timeline-item">
+                    <div class="timeline-marker"></div>
+                    <div class="bg-white rounded-xl p-6 shadow-lg">
+                        <div class="flex items-center justify-between mb-4">
+                            <h3 class="font-display text-xl font-semibold text-charcoal">Chemistry Lab Analysis</h3>
+                            <span class="text-sm text-warm-gray font-mono">2023-2024</span>
+                        </div>
+                        <p class="text-warm-gray mb-4">
+                            Advanced chemistry practical work focusing on quantitative analysis and spectroscopy techniques.
+                        </p>
+                        <div class="flex flex-wrap gap-2">
+                            <span class="bg-copper/20 text-copper px-3 py-1 rounded-full text-sm font-mono">Science</span>
+                            <span class="bg-deep-teal/20 text-deep-teal px-3 py-1 rounded-full text-sm font-mono">Laboratory</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="timeline-item">
+                    <div class="timeline-marker"></div>
+                    <div class="bg-white rounded-xl p-6 shadow-lg">
+                        <div class="flex items-center justify-between mb-4">
+                            <h3 class="font-display text-xl font-semibold text-charcoal">Applied ICT Solutions</h3>
+                            <span class="text-sm text-warm-gray font-mono">2023-2024</span>
+                        </div>
+                        <p class="text-warm-gray mb-4">
+                            Development of practical IT solutions including database design and automation systems.
+                        </p>
+                        <div class="flex flex-wrap gap-2">
+                            <span class="bg-soft-blue/20 text-soft-blue px-3 py-1 rounded-full text-sm font-mono">Technology</span>
+                            <span class="bg-sage/20 text-sage px-3 py-1 rounded-full text-sm font-mono">Programming</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="timeline-item">
+                    <div class="timeline-marker"></div>
+                    <div class="bg-white rounded-xl p-6 shadow-lg">
+                        <div class="flex items-center justify-between mb-4">
+                            <h3 class="font-display text-xl font-semibold text-charcoal">Digital Media Portfolio</h3>
+                            <span class="text-sm text-warm-gray font-mono">2023-2024</span>
+                        </div>
+                        <p class="text-warm-gray mb-4">
+                            Creation of digital media content and development of visual communication skills.
+                        </p>
+                        <div class="flex flex-wrap gap-2">
+                            <span class="bg-copper/20 text-copper px-3 py-1 rounded-full text-sm font-mono">Media</span>
+                            <span class="bg-soft-blue/20 text-soft-blue px-3 py-1 rounded-full text-sm font-mono">Design</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="timeline-item">
+                    <div class="timeline-marker"></div>
+                    <div class="bg-white rounded-xl p-6 shadow-lg">
+                        <div class="flex items-center justify-between mb-4">
+                            <h3 class="font-display text-xl font-semibold text-charcoal">Biology Practical Research</h3>
+                            <span class="text-sm text-warm-gray font-mono">2024</span>
+                        </div>
+                        <p class="text-warm-gray mb-4">
+                            Advanced biology practical work with focus on experimental design and scientific analysis.
+                        </p>
+                        <div class="flex flex-wrap gap-2">
+                            <span class="bg-deep-teal/20 text-deep-teal px-3 py-1 rounded-full text-sm font-mono">Science</span>
+                            <span class="bg-copper/20 text-copper px-3 py-1 rounded-full text-sm font-mono">Research</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="timeline-item">
+                    <div class="timeline-marker"></div>
+                    <div class="bg-white rounded-xl p-6 shadow-lg">
+                        <div class="flex items-center justify-between mb-4">
+                            <h3 class="font-display text-xl font-semibold text-charcoal">E-Scooter & Self-Balancing Research</h3>
+                            <span class="text-sm text-warm-gray font-mono">2024</span>
+                        </div>
+                        <p class="text-warm-gray mb-4">
+                            Independent research projects exploring advanced technology and engineering concepts.
+                        </p>
+                        <div class="flex flex-wrap gap-2">
+                            <span class="bg-sage/20 text-sage px-3 py-1 rounded-full text-sm font-mono">Technology</span>
+                            <span class="bg-copper/20 text-copper px-3 py-1 rounded-full text-sm font-mono">Engineering</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Call to Action -->
+    <section class="py-20 bg-charcoal text-white">
+        <div class="max-w-4xl mx-auto px-6 text-center">
+            <h2 class="font-display text-4xl md:text-5xl font-bold mb-6">Interested in Collaboration?</h2>
+            <p class="text-xl text-white/90 mb-12 max-w-2xl mx-auto">
+                If any of these projects align with your interests or if you'd like to explore collaboration opportunities, I'd love to discuss potential partnerships.
+            </p>
+            <div class="flex flex-col sm:flex-row gap-4 justify-center">
+                <a href="contact.html" class="bg-sage hover:bg-deep-teal text-white px-8 py-4 rounded-lg font-body font-semibold transition-all duration-300 transform hover:scale-105">
+                    Discuss Collaboration
+                </a>
+                <a href="about.html" class="border-2 border-white text-white hover:bg-white hover:text-charcoal px-8 py-4 rounded-lg font-body font-semibold transition-all duration-300">
+                    Learn More About Me
+                </a>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Footer -->
+    <footer class="bg-white py-8 border-t border-warm-gray/20">
+        <div class="max-w-6xl mx-auto px-6 text-center">
+            <p class="text-warm-gray font-body">
+                © 2024 Tom Rynn. Crafted with analytical precision and creative flair.
+            </p>
+        </div>
+    </footer>
+    
+    <!-- Project Modals -->
+    <div id="project1-modal" class="modal">
+        <div class="modal-content">
+            <div class="p-8">
+                <div class="flex justify-between items-start mb-6">
+                    <h2 class="font-display text-3xl font-bold text-charcoal">E-Scooter Research Project</h2>
+                    <button onclick="closeModal('project1')" class="text-warm-gray hover:text-charcoal">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+                        </svg>
+                    </button>
+                </div>
+                
+                <div class="mb-6">
+                    <img src="https://kimi-web-img.moonshot.cn/img/static1.makeuseofimages.com/9a8c92c5ef23e589c496159f5d48b21ed690c46c.jpg" alt="E-Scooter Research" class="w-full h-64 object-cover rounded-lg">
+                </div>
+                
+                <div class="grid md:grid-cols-2 gap-8">
+                    <div>
+                        <h3 class="font-display text-xl font-semibold text-charcoal mb-4">Project Overview</h3>
+                        <p class="text-warm-gray mb-4">
+                            This independent research project explores the technical aspects of electric scooter design, focusing on battery efficiency, motor control systems, and safety mechanisms. The project involves both theoretical analysis and practical experimentation.
+                        </p>
+                        <p class="text-warm-gray mb-6">
+                            Key areas of investigation include power management, regenerative braking systems, and structural optimization for urban environments.
+                        </p>
+                        
+                        <h4 class="font-display text-lg font-semibold text-charcoal mb-3">Technologies & Methods</h4>
+                        <ul class="space-y-2 text-warm-gray">
+                            <li class="flex items-center">
+                                <svg class="w-4 h-4 text-sage mr-2" fill="currentColor" viewBox="0 0 20 20">
+                                    <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"></path>
+                                </svg>
+                                Electronic circuit analysis
+                            </li>
+                            <li class="flex items-center">
+                                <svg class="w-4 h-4 text-sage mr-2" fill="currentColor" viewBox="0 0 20 20">
+                                    <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"></path>
+                                </svg>
+                                Battery performance testing
+                            </li>
+                            <li class="flex items-center">
+                                <svg class="w-4 h-4 text-sage mr-2" fill="currentColor" viewBox="0 0 20 20">
+                                    <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"></path>
+                                </svg>
+                                Motor control systems
+                            </li>
+                            <li class="flex items-center">
+                                <svg class="w-4 h-4 text-sage mr-2" fill="currentColor" viewBox="0 0 20 20">
+                                    <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"></path>
+                                </svg>
+                                Data logging and analysis
+                            </li>
+                        </ul>
+                    </div>
+                    
+                    <div>
+                        <h3 class="font-display text-xl font-semibold text-charcoal mb-4">Key Findings</h3>
+                        <div class="bg-sage/10 rounded-lg p-4 mb-6">
+                            <p class="text-warm-gray">
+                                Research revealed significant opportunities for efficiency improvements through optimized battery management systems and intelligent power distribution.
+                            </p>
+                        </div>
+                        
+                        <h4 class="font-display text-lg font-semibold text-charcoal mb-3">Project Status</h4>
+                        <div class="flex items-center mb-4">
+                            <div class="w-3 h-3 bg-deep-teal rounded-full mr-2"></div>
+                            <span class="text-warm-gray">Ongoing Research</span>
+                        </div>
+                        
+                        <h4 class="font-display text-lg font-semibold text-charcoal mb-3">Next Steps</h4>
+                        <p class="text-warm-gray">
+                            Prototyping improved battery management systems and conducting field tests for performance validation.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <script src="main.js"></script>
+    <script>
+        // Projects page specific functionality
+        document.addEventListener('DOMContentLoaded', function() {
+            initializeProjectsPage();
+        });
+        
+        function initializeProjectsPage() {
+            initializeProjectFilters();
+            initializeProjectSearch();
+            initializeTimelineAnimations();
+        }
+        
+        // Project filtering system
+        function initializeProjectFilters() {
+            const filterBtns = document.querySelectorAll('.filter-btn');
+            const projectCards = document.querySelectorAll('.project-card');
+            
+            filterBtns.forEach(btn => {
+                btn.addEventListener('click', function() {
+                    // Update active button
+                    filterBtns.forEach(b => b.classList.remove('active'));
+                    this.classList.add('active');
+                    
+                    const filter = this.dataset.filter;
+                    
+                    // Filter projects
+                    projectCards.forEach(card => {
+                        const categories = card.dataset.category;
+                        
+                        if (filter === 'all' || categories.includes(filter)) {
+                            card.classList.remove('hidden');
+                        } else {
+                            card.classList.add('hidden');
+                        }
+                    });
+                    
+                    // Show/hide no results message
+                    checkVisibleProjects();
+                });
+            });
+        }
+        
+        // Project search functionality
+        function initializeProjectSearch() {
+            const searchInput = document.getElementById('search-input');
+            const projectCards = document.querySelectorAll('.project-card');
+            
+            searchInput.addEventListener('input', function() {
+                const searchTerm = this.value.toLowerCase();
+                
+                projectCards.forEach(card => {
+                    const title = card.dataset.title.toLowerCase();
+                    const categories = card.dataset.category.toLowerCase();
+                    const content = card.textContent.toLowerCase();
+                    
+                    if (title.includes(searchTerm) || categories.includes(searchTerm) || content.includes(searchTerm)) {
+                        card.classList.remove('hidden');
+                    } else {
+                        card.classList.add('hidden');
+                    }
+                });
+                
+                // Show/hide no results message
+                checkVisibleProjects();
+            });
+        }
+        
+        // Check if any projects are visible
+        function checkVisibleProjects() {
+            const visibleProjects = document.querySelectorAll('.project-card:not(.hidden)');
+            const noResults = document.getElementById('no-results');
+            
+            if (visibleProjects.length === 0) {
+                noResults.classList.remove('hidden');
+            } else {
+                noResults.classList.add('hidden');
+            }
+        }
+        
+        // Timeline animations
+        function initializeTimelineAnimations() {
+            const observer = new IntersectionObserver(function(entries) {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('animate');
+                    }
+                });
+            }, { threshold: 0.3 });
+            
+            document.querySelectorAll('.timeline-item').forEach(item => {
+                observer.observe(item);
+            });
+        }
+        
+        // Modal functionality
+        function openModal(projectId) {
+            const modal = document.getElementById(projectId + '-modal');
+            if (modal) {
+                modal.classList.add('active');
+                document.body.style.overflow = 'hidden';
+            }
+        }
+        
+        function closeModal(projectId) {
+            const modal = document.getElementById(projectId + '-modal');
+            if (modal) {
+                modal.classList.remove('active');
+                document.body.style.overflow = '';
+            }
+        }
+        
+        // Close modal when clicking outside
+        document.addEventListener('click', function(e) {
+            if (e.target.classList.contains('modal')) {
+                e.target.classList.remove('active');
+                document.body.style.overflow = '';
+            }
+        });
+        
+        // Close modal with Escape key
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'Escape') {
+                const activeModal = document.querySelector('.modal.active');
+                if (activeModal) {
+                    activeModal.classList.remove('active');
+                    document.body.style.overflow = '';
+                }
+            }
+        });
+    </script>
+</body>
+</html>
