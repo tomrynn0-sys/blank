@@ -47,9 +47,8 @@ function initializeAnimations() {
     setTimeout(() => {
         new Typed('#typed-text', {
             strings: [
-                'Analytical Mind',
                 'Creative Solutions',
-                'Technical Excellence',
+                'Technical Expertise',
                 'Problem Solver',
                 'Innovation Enthusiast'
             ],
@@ -72,11 +71,11 @@ function initializeSkillsChart() {
     
     const option = {
         title: {
-            text: 'Skills Proficiency',
+            text: 'Skill Chart',
             left: 'center',
             textStyle: {
-                fontFamily: 'Playfair Display',
-                fontSize: 24,
+                fontFamily: 'Comic Sans',
+                fontSize: 12,
                 fontWeight: 'bold',
                 color: '#2C2C2C'
             }
